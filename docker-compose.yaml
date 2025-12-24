@@ -1,0 +1,20 @@
+services:
+    medassist-fe:
+        build:
+            context: ./src/medassist-fe
+            dockerfile: Dockerfile
+        ports:
+            - "80:80"
+        networks:
+            - medassist-network
+    medassist-be:
+        build:
+            context: ./src/medassist-be
+            dockerfile: Dockerfile
+        ports:
+            - "8000:8080"
+        networks:
+            - medassist-network
+networks:
+    medassist-network:
+        driver: bridge
